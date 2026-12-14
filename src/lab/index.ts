@@ -77,6 +77,7 @@ export function createLab(shared: Shared) {
   const value = el('strong', 'lab-value')
   const delay = el('span', 'lab-delay')
   reaction.append(scene, delay, parameter, value)
+  const tempo = el('p', 'lab-guide')
   const guide = el(
     'p',
     'lab-guide',
@@ -137,7 +138,7 @@ export function createLab(shared: Shared) {
   }
   updateToolbar()
   toolbar.append(source, compare, freeze)
-  body.append(toolbar, legend, canvas, comparison, readout, reaction, guide, controls.panel)
+  body.append(toolbar, legend, canvas, comparison, readout, reaction, tempo, guide, controls.panel)
   root.append(heading, body)
   document.body.append(root)
 
@@ -160,7 +161,9 @@ export function createLab(shared: Shared) {
 
     const history = frozen?.history ?? audio.history()
     const plotted = frozen?.source ?? audio.source
-    guide.hidden = plotted !== 'test'
+    const bpm = audio.current.sync?.bpm
+    show(tempo, bpm ? 'Suivi actif · ' + bpm + ' BPM · Espace pour recaler · T pour libérer' : 'Espace × 4 · Tape en rythme pour guider la détection des graves.')
+    guide.hidden = plotted !== 'test' || !!bpm
     show(source, sourceNames[plotted] + ' · ' + (frozen ? 'Figé' : '6 s'))
     if (ab && frozen) {
       const current = shared.getProfile().settings

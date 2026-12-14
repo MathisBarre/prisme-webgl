@@ -9,6 +9,8 @@ export interface Settings {
 export interface Sample {
   time: number // seconds
   bass: number // dBFS
+  edge?: boolean
+  sync?: { bpm: number; offbeat: boolean }
   threshold: number // dBFS
   impact: boolean
   locked: boolean
@@ -25,6 +27,7 @@ export interface AudioEngine {
   history(): readonly Sample[]
   replaySnapshot(): (settings: Settings) => readonly Sample[]
   replay(settings: Settings): readonly Sample[]
+  tap(reset?: boolean): void
   configure(settings: Settings): void
   select(source: Source, file?: File | readonly File[]): Promise<void> // reject with French message
   dispose(): void

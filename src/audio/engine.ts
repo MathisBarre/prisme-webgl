@@ -1,4 +1,5 @@
 import type { AudioEngine, Sample, Settings, Source } from '../contracts.ts'
+import { Taps } from './tempo.ts'
 import { History } from './history.ts'
 
 interface Session {
@@ -57,6 +58,7 @@ export function createEngine(
   let settings = initial
   let active: Session | undefined
   let source: Source = 'silence'
+  const taps = new Taps()
   let history = new History()
   const quiet: Sample = {
     time: 0,
@@ -78,6 +80,7 @@ export function createEngine(
     active = undefined
     source = 'silence'
     playing = ''
+    taps.reset()
     history = new History()
     current = quiet
     if (!session) return
@@ -122,6 +125,9 @@ export function createEngine(
         if (active !== session) return
         if (++index >= files.length) return ended('Fin de la lecture. Retour au silence.')
         URL.revokeObjectURL(media.src)
+        taps.reset()
+        history = new History()
+        session.meter?.port.postMessage({ grid: null })
         media.src = next()
         void media.play().catch(() => ended('Lecture interrompue. Retour au silence.'))
       })
@@ -226,6 +232,21 @@ export function createEngine(
     history: () => history.recent(),
     replay: (profile) => history.snapshot()(profile),
     replaySnapshot: () => history.snapshot(),
+    tap(reset = false) {
+      if (reset) {
+        taps.reset()
+        active?.meter?.port.postMessage({ grid: null })
+        notify('Tempo libre · Détection automatique')
+        return
+      }
+      if (!active?.meter || !current.time) {
+        notify('Choisis une source avec I ou lance le test avec B, puis tape en rythme.')
+        return
+      }
+      const result = taps.add(current.time, history.recent())
+      if (result.grid) active.meter.port.postMessage({ grid: result.grid })
+      notify(result.message)
+    },
     configure(next) {
       settings = next
       quiet.threshold = next.floor

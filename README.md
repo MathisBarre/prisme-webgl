@@ -51,12 +51,19 @@ To share a moment, append its position in whole seconds to the URL. [`#t=416`](h
 | **P** / **E** | Show quality, resolution and frame rate, or keep the screen awake |
 | **I** | Open the audio source menu |
 | **L** / **O** / **M** | Play local files, share tab or system audio, or use the microphone |
+| **Space** / **T** | Tap the beat four times or return to automatic detection |
 | **B** / **S** | Run the silent 120 BPM test or stop and release the audio source |
 | **+** / **−** | Increase or decrease the visual response to bass |
 | **D** | Open the audio lab |
 | **H** / **C** in the lab | Freeze or resume the graph, or compare two settings |
 | **Shift + R** in the lab | Reset the five audio controls |
 | **Shift + C** / **Shift + V** in the lab | Copy or import a versioned JSON profile, including travel speed |
+
+## Tap your own beat
+
+Start a track, then press **Space** at least four times on the beats you want to see. Tap every other kick for a half-time feel. You can also tap the tempo button in the audio menu (**I**). The BPM appears in the controls and the audio lab (**D**).
+
+Prisme matches your taps to nearby bass attacks, adjusts for timing differences and follows gradual tempo changes. Offbeat hits are filtered out. Quiet passages stay quiet. Tap again to recalibrate or press **T** to return to automatic detection. The lock also clears when the track changes or the beat disappears for several seconds. Your saved settings stay intact.
 
 ## How Prisme listens
 

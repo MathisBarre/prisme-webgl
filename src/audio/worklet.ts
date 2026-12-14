@@ -1,3 +1,4 @@
+import type { BeatGrid } from './tempo.ts'
 import type { Settings } from '../contracts.ts'
 import { Detector, toDb } from './detector.ts'
 import { Spectrum, HZ } from './spectrum.ts'
@@ -23,8 +24,9 @@ class PrismeProcessor extends AudioWorkletProcessor {
     super()
     this.settings = options.processorOptions.settings
     this.synthetic = options.processorOptions.test
-    this.port.onmessage = ({ data }: MessageEvent<Settings | null>) => {
+    this.port.onmessage = ({ data }: MessageEvent<Settings | { grid: BeatGrid | null } | null>) => {
       if (data === null) this.alive = false
+      else if ('grid' in data) this.detector.follower.set(data.grid)
       else this.settings = data
     }
   }

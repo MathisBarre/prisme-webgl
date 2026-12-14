@@ -298,6 +298,8 @@ export function createControls(opts: ControlsOptions) {
       }),
     }
   })
+  const tap = option(AudioLines, 'Battre le tempo', 'Espace', 'Taper quatre fois sur les temps à suivre', () => opts.audio.tap())
+  const clearTempo = option(RotateCcw, 'Tempo libre', 'T', 'Effacer le tempo et revenir au suivi automatique', () => opts.audio.tap(true))
   const playingTrack = el('p', 'pr-playing')
   const gainLabel = el('strong')
   const gainRow = el('div', 'pr-adjust')
@@ -383,6 +385,10 @@ export function createControls(opts: ControlsOptions) {
       contents: [
         ...sourceButtons.map((s) => s.node),
         playingTrack,
+        el('hr'),
+        tap,
+        clearTempo,
+        el('p', '', 'Tape au moins quatre fois avec la musique. Les graves proches de tes frappes guideront les effets.'),
         el(
           'p',
           '',
@@ -450,10 +456,11 @@ export function createControls(opts: ControlsOptions) {
     const playing = opts.audio.source
     const selected = pending ?? playing
     const [, , name] = sources[selected]
-    const key = pending ? 'pending' + selected : playing
+    const bpm = opts.audio.current.sync?.bpm
+    const key = pending ? 'pending' + selected : playing + (bpm ?? '')
     if (previousSource !== key) {
       previousSource = key
-      sourceName.textContent = pending ? 'Attente…' : name
+      sourceName.textContent = pending ? 'Attente…' : bpm ? bpm + ' BPM' : name
       source.replaceChildren(icon(sources[selected][0]), sourceName, icon(ChevronDown, 13))
       source.classList.toggle('pr-active', selected !== 'silence')
     }
@@ -529,6 +536,12 @@ export function createControls(opts: ControlsOptions) {
         return
       }
       if (key === 'tab') return show()
+      if (key === ' ' || key === 't') {
+        if (key === ' ' && target instanceof HTMLElement && target.closest('button:focus-visible') && !tap.contains(target)) return
+        event.preventDefault()
+        if (!event.repeat) opts.audio.tap(key === 't')
+        return
+      }
       const gainUp = key === '+' || key === '='
       const gainDown = key === '-' || key === '−'
       if (event.repeat && !key.startsWith('arrow') && !gainDown && !gainUp) return
