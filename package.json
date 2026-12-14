@@ -1,0 +1,37 @@
+{
+  "name": "prisme-webgl",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prisme — Le fil des songes, un visualiseur musical en WebGL 2.",
+  "homepage": "https://mathisbarre.github.io/prisme-webgl/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MathisBarre/prisme-webgl.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.34.3",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide": "1.8.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.21",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

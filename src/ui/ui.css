@@ -1,0 +1,214 @@
+html.prisme-idle, html.prisme-idle * { cursor: none !important }
+
+.prisme-ui, .prisme-tip, .prisme-notice {
+  --pr-mint: #78f3db;
+  --pr-text: #f9f8f6;
+  --pr-dim: #b6b7c9;
+  --pr-edge: #fff2;
+  --pr-glass: rgba(11, 13, 27, .84);
+  position: fixed;
+  box-sizing: border-box;
+  color: var(--pr-text);
+  font: 500 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prisme-tip[hidden], .prisme-ui [hidden], .prisme-tip kbd[hidden] { display: none }
+.prisme-ui * { box-sizing: border-box }
+.prisme-ui {
+  z-index: 15;
+  bottom: max(19px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(616px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  transition: opacity .16s ease;
+}
+.prisme-ui.asleep { opacity: 0; pointer-events: none; transition-duration: .42s }
+.prisme-ui .pr-bar, .prisme-ui .pr-panel, .prisme-notice {
+  background: var(--pr-glass);
+  border: 1px solid var(--pr-edge);
+  box-shadow: 0 6px 26px #0003, inset 0 1px #fff1;
+  -webkit-backdrop-filter: blur(26px) saturate(130%);
+  backdrop-filter: blur(26px) saturate(130%);
+}
+.prisme-ui .pr-bar { padding: 0 10px 8px; border-radius: 20px }
+.prisme-ui .pr-row, .prisme-ui .pr-track, .prisme-ui .pr-adjust, .prisme-ui .pr-quality {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.prisme-ui button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 7px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.prisme-ui svg { flex: none; pointer-events: none }
+.prisme-ui button:hover, .prisme-ui button[aria-expanded=true] { background: #ffffff17 }
+.prisme-ui button:disabled { opacity: .6; cursor: default }
+.prisme-ui button:active { background: #ffffff24 }
+.prisme-ui button:focus-visible, .prisme-ui input:focus-visible {
+  outline: 2px solid var(--pr-mint);
+  outline-offset: -2px;
+}
+.prisme-ui button[aria-pressed=true], .prisme-ui button[aria-current=true] {
+  background: #78f3db14;
+  color: var(--pr-mint);
+}
+.prisme-ui .pr-track { gap: 4px; padding: 0 9px }
+.prisme-ui .pr-segment { min-width: 0; height: 18px; position: relative; flex-basis: 0 }
+.prisme-ui .pr-segment:hover { background: none }
+.prisme-ui .pr-segment::before, .prisme-ui .pr-segment span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  content: "";
+  height: 2px;
+  background: #ffffff38;
+  border-radius: 1px;
+}
+.prisme-ui .pr-segment span {
+  transform-origin: left center;
+  transition: transform 160ms linear;
+  background: var(--pr-mint);
+}
+.prisme-ui .pr-segment:hover::before { background: #ffffff96; height: 4px }
+.prisme-ui .pr-play { border-radius: 50%; color: #0b0d1b; background: var(--pr-text) }
+.prisme-ui .pr-play:hover { background: var(--pr-mint) }
+.prisme-ui .pr-play:focus-visible { outline-color: #0b0d1b; outline-offset: -4px }
+.prisme-ui .pr-play svg, .prisme-ui .pr-step svg { fill: currentColor }
+.prisme-ui .pr-chapter { flex: 1; min-width: 0; height: 38px; justify-content: start; padding-inline: 9px }
+.prisme-ui .pr-chapter-name { display: grid; text-align: left; min-width: 0; gap: 4px }
+.prisme-ui .pr-chapter-name strong {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.prisme-ui small { font-size: 11px; font-weight: 450; color: var(--pr-dim) }
+.prisme-ui .pr-chapter small { font-size: 10px; white-space: nowrap; letter-spacing: .03em }
+.prisme-ui .pr-chapter svg, .prisme-ui .pr-source svg:last-child { color: var(--pr-dim) }
+.prisme-ui .pr-speed { min-width: 54px }
+.prisme-ui .pr-divider { height: 20px; margin: 0 6px; border-left: 1px solid var(--pr-edge) }
+.prisme-ui .pr-source { padding: 0 9px; font-size: 12px }
+.prisme-ui .pr-active { color: var(--pr-mint) }
+
+.prisme-ui .pr-panel {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  width: min(294px, 100%);
+  max-height: calc(100dvh - 106px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 17px;
+  padding: 8px;
+  background-color: rgba(11, 13, 27, .94);
+}
+.prisme-ui h2 { font: 620 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 6px 9px 10px }
+.prisme-ui p { margin: 8px 10px; font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--pr-dim) }
+.prisme-ui hr { margin: 7px; border: 0; border-top: 1px solid var(--pr-edge) }
+.prisme-ui .pr-option { width: 100%; text-align: left; padding: 0 10px; gap: 10px }
+.prisme-ui .pr-option span { flex: 1; line-height: 1.25 }
+.prisme-ui kbd, .prisme-tip kbd {
+  font: 500 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff0e;
+  color: #e2e4f0;
+  border: 1px solid var(--pr-edge);
+  border-radius: 5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.prisme-ui .pr-adjust { gap: 6px; padding: 3px 8px }
+.prisme-ui .pr-adjust span { flex: 1 }
+.prisme-ui .pr-adjust button { min-width: 28px; height: 28px; background: #ffffff14; font-size: 17px }
+.prisme-ui .pr-adjust button:hover { background: #ffffff25 }
+.prisme-ui .pr-adjust strong { font-weight: 550; color: var(--pr-mint); min-width: 43px; text-align: center }
+.prisme-ui .pr-slider { flex: 1; cursor: pointer; min-width: 0; accent-color: var(--pr-mint) }
+.prisme-ui .pr-quality { padding: 3px; border-radius: 12px; background: #ffffff0b }
+.prisme-ui .pr-quality button { flex: 1; height: 30px; font-size: 12px }
+.prisme-ui .pr-stats { text-align: center }
+
+.prisme-tip {
+  z-index: 99;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(calc(100vw - 12px), 314px);
+  min-height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--pr-edge);
+  background: #0c0e1af8;
+  box-shadow: 0 4px 12px #0004;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.prisme-notice {
+  z-index: 88;
+  top: max(22px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  border-radius: 14px;
+  max-width: min(420px, 90vw);
+  width: max-content;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+.prisme-notice.visible { opacity: 1 }
+
+@media (max-width: 595px) {
+  .prisme-ui .pr-source span, .prisme-ui .pr-source svg:last-child { display: none }
+  .prisme-ui .pr-source { padding: 0 }
+  .prisme-ui .pr-divider { display: none }
+  .prisme-ui .pr-row { gap: 0 }
+  .prisme-ui .pr-step { min-width: 30px }
+  .prisme-ui .pr-chapter { padding-inline: 5px }
+  .prisme-ui .pr-chapter svg { display: none }
+}
+@media (max-width: 445px) {
+  .prisme-ui { width: calc(100vw - 12px); bottom: max(9px, env(safe-area-inset-bottom)) }
+  .prisme-ui .pr-bar { padding-inline: 5px }
+  .prisme-ui button { min-width: 30px }
+  .prisme-ui .pr-play { min-width: 32px; height: 32px }
+  .prisme-ui .pr-speed { min-width: 43px; font-size: 12px }
+  .prisme-ui .pr-chapter small { font-size: 9px; overflow: hidden }
+  .prisme-ui .pr-chapter-name strong { font-size: 12px }
+}
+@media (max-width: 355px) {
+  .prisme-ui .pr-step { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prisme-ui, .prisme-ui.asleep, .prisme-ui .pr-segment span { transition: none }
+}
+.prisme-ui .pr-playing { overflow-wrap: anywhere; color: var(--pr-mint) }

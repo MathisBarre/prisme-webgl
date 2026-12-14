@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03040e">
+  <title>Prisme · Le fil des songes</title>
+  <meta name="description" content="Un voyage musical en WebGL 2. Explore trente scènes en douze minutes, en silence ou au rythme de tes morceaux.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prisme · Le fil des songes">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:description" content="Trente scènes dessinées en temps réel au rythme de ta musique.">
+  <meta property="og:url" content="https://mathisbarre.github.io/prisme-webgl/">
+  <meta property="og:image" content="https://mathisbarre.github.io/prisme-webgl/prisme.jpg">
+  <meta property="og:image:alt" content="Des filaments multicolores se croisent dans une spirale de lumière.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2378f3db' d='M16 0 31 16 16 32 1 16Z'/%3E%3Cpath fill='%23080a14' d='M16 6 22 16 16 26 10 16Z'/%3E%3C/svg%3E">
+  <style>
+    *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#03040e;color:#eef8fc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}#world{display:block;width:100%;height:100%;touch-action:manipulation}#fault{position:absolute;inset:0;margin:auto;max-width:36em;padding:24px;height:fit-content;line-height:1.55;background:#0b0d1bea;border-radius:20px;z-index:100}button,input,select{font:inherit}
+  </style>
+</head>
+<body>
+  <canvas id="world" aria-label="Le fil des songes, voyage musical en trois dimensions"></canvas>
+  <aside id="fault" role="alert" hidden></aside>
+  <noscript>Active JavaScript pour explorer Prisme.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    if (location.protocol === 'file:' && document.querySelector('script[type="module"][src]')) {
+      const msg = document.getElementById('fault')
+      msg.hidden = false
+      msg.innerHTML = 'Pour lancer le voyage hors ligne, ouvre <a style="color:#78f3db" href="' + (location.pathname.endsWith('/dist/index.html') ? './' : './dist/') + 'Prisme.html">Prisme.html</a>. Pour le serveur de développement, lance <code>pnpm dev</code>.'
+    }
+  </script>
+</body>
+</html>
