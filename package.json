@@ -2,7 +2,7 @@
   "name": "prisme-webgl",
   "private": true,
   "version": "1.0.0",
-  "description": "Prisme — Le fil des songes, un visualiseur musical en WebGL 2.",
+  "description": "Prisme — The Thread of Dreams, a real-time WebGL 2 music visualizer.",
   "homepage": "https://mathisbarre.github.io/prisme-webgl/",
   "repository": {
     "type": "git",

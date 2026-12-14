@@ -1,86 +1,92 @@
 <div align="center">
-  <h1>Prisme · Le fil des songes</h1>
-  <p>Un visualiseur musical en WebGL 2, dessiné en temps réel dans ton navigateur.</p>
+  <h1>Prisme · The Thread of Dreams</h1>
+  <p>A real-time WebGL 2 music visualizer. Thirty connected scenes. One twelve-minute loop.</p>
   <p>
-    <a href="https://mathisbarre.github.io/prisme-webgl/"><strong>▶ Lancer le voyage</strong></a> &nbsp; · &nbsp;
-    <a href="https://github.com/MathisBarre/prisme-webgl/releases/latest/download/Prisme.html">Télécharger la version hors ligne</a> &nbsp; · &nbsp;
-    <a href="docs/images/atlas.jpg">Voir les 30 scènes</a>
+    <a href="https://mathisbarre.github.io/prisme-webgl/"><strong>▶ Start the journey</strong></a> &nbsp; · &nbsp;
+    <a href="https://github.com/MathisBarre/prisme-webgl/releases/latest/download/Prisme.html">Download for offline use</a> &nbsp; · &nbsp;
+    <a href="docs/images/atlas.jpg">See all 30 scenes</a>
   </p>
   <a href="https://mathisbarre.github.io/prisme-webgl/">
-    <img width="100%" src="docs/images/filaments.webp" alt="Un faisceau de fils multicolores se replie sur lui-même et la caméra glisse à travers la boucle. Ouvrir Prisme.">
+    <img width="100%" src="docs/images/filaments.webp" alt="The camera drifts through a twisting loop of multicolored threads. Open Prisme.">
   </a>
-  <p><sub>Le premier frisson · Extrait à vitesse réelle avec le motif de test silencieux à 120 BPM</sub></p>
+  <p><sub>The First Tremor · Real-time excerpt driven by the silent 120 BPM test signal</sub></p>
 </div>
 
-Une ligne se dédouble, se noue et finit par devenir un récif de verre. Plus loin, une planète en vinyle se fend et ses sillons dessinent un soleil sur une ville de papier. Les trente scènes forment une boucle de **douze minutes**. La musique fait vibrer les fils, plie les ailes et déforme le métal. La caméra suit son propre mouvement.
+A single line splits, twists into a knot and grows into a glass reef. Further along, a vinyl planet cracks open. Its grooves reappear as a striped sun above a paper city.
 
-## Première écoute
+Your music changes the way the world moves. A kick sends a ripple along a thread, bends a wing or dents a sheet of liquid metal. The camera keeps its own pace. Pause the journey and watch the same shape respond to different parts of a track.
 
-1. [Ouvre Prisme](https://mathisbarre.github.io/prisme-webgl/) dans un navigateur compatible WebGL 2. Le voyage démarre en silence.
-2. Appuie sur **L** pour choisir un ou plusieurs morceaux locaux. Pour une musique déjà en lecture dans un autre onglet, appuie sur **O**, choisis l’onglet et coche le partage de l’audio.
-3. Passe en plein écran avec **F**. Au bout de trois secondes, les commandes s’effacent. Les touches **←** et **→** permettent de changer de scène sans les réveiller.
+## First listen
 
-Tu peux aussi essayer **B**. Le motif de test fait réagir les formes sans produire de son.
+1. [Open Prisme](https://mathisbarre.github.io/prisme-webgl/) in a browser with WebGL 2. It starts in silence. The interface is in French.
+2. Press **L** to queue one or more local tracks. For music already playing in another tab, press **O**, select that tab and enable audio sharing.
+3. Press **F** for full screen. The controls disappear after three seconds. Use **←** and **→** to move between scenes without bringing them back.
 
-## Six portes d’entrée
+To try the visuals without sharing audio, press **B**. A silent test rhythm drives the same detector as a live source.
 
-Chaque image ouvre le voyage à l’instant de la capture. À partir de là, la traversée continue.
+## Six ways in
 
-| [![Une gerbe de points roses et bleus dessine des ailes](docs/images/52.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=52) | [![Une graine orange au cœur d’une corolle de soie bleue](docs/images/150.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=150) | [![Des reflets verts et bleus glissent sur une surface de métal liquide](docs/images/272.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=272) |
+Click any frame to start at that moment. The journey continues from there.
+
+| [![A butterfly drawn in pink and blue particles](docs/images/52.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=52) | [![An amber seed inside a blue silk flower](docs/images/150.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=150) | [![Green and blue reflections sliding across liquid metal](docs/images/272.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=272) |
 | :---: | :---: | :---: |
-| **00:52** · Poussière de papillon | **02:30** · La graine | **04:32** · Mercure liquide |
-| [![Une planète striée de sillons multicolores s’ouvre en deux](docs/images/368.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=368) | [![Un soleil rayé au-dessus de montagnes en accordéon](docs/images/488.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=488) | [![Des éclats de papier coloré se déploient dans le ciel](docs/images/638.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=638) |
-| **06:08** · Une planète en vinyle | **08:08** · La ville de papier | **10:38** · Les cerfs-volants |
+| **00:52** · Butterfly Dust | **02:30** · The Seed | **04:32** · Liquid Mercury |
+| [![A planet of multicolored grooves splitting in two](docs/images/368.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=368) | [![A striped sun above mountains of folded paper](docs/images/488.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=488) | [![Shards of colorful paper unfolding in the sky](docs/images/638.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=638) |
+| **06:08** · Vinyl Planet | **08:08** · Paper City | **10:38** · Kites |
 
-Pour partager un instant précis, ajoute sa position en secondes à l’adresse. [`#t=416`](https://mathisbarre.github.io/prisme-webgl/#t=416) t’emmène au cœur de la foudre à 6 min 56 s.
+To share a moment, append its position in whole seconds to the URL. [`#t=416`](https://mathisbarre.github.io/prisme-webgl/#t=416) takes you into the lightning storm at 06:56.
 
-## Commandes
+## Controls
 
-| Touches | Action |
+| Key | Action |
 | --- | --- |
-| **←** / **→** | Glisser au repère précédent ou suivant |
-| **R** puis **01** à **30** | Rejoindre un passage. Les touches **1** à **9** fonctionnent aussi directement. |
-| **↑** / **↓**, **V**, **0** | Régler la vitesse entre 0,25 et 3 ×, ouvrir le curseur ou revenir à 1 × |
-| **A** | Suspendre le trajet. Le son et le mouvement des matières continuent. |
-| **G** | Parcourir la boucle en galerie, à raison de 15 secondes par scène |
-| **F** ou double-clic | Basculer le plein écran |
-| **Échap** | Fermer le panneau actif |
-| **P**, **E** | Régler la qualité et voir le débit d’images, ou maintenir l’écran allumé |
-| **I**, **L**, **O**, **M** | Ouvrir les sources, lire des fichiers, écouter le partage ou le micro |
-| **B**, **S** | Lancer le test silencieux à 120 BPM ou arrêter et libérer la source |
-| **+** / **−** | Renforcer ou atténuer la réaction aux graves |
-| **D**, **H**, **C** | Ouvrir le labo, figer ou reprendre le graphe, comparer A et B |
-| Dans le labo, **Maj + R**, **Maj + C**, **Maj + V** | Réinitialiser les cinq réglages audio, copier ou importer le profil JSON v1 avec la vitesse |
+| **←** / **→** | Glide to the previous or next chapter |
+| **R** then **01**–**30** | Jump to a chapter. Keys **1**–**9** also work directly. |
+| **↑** / **↓** | Change travel speed between 0.25× and 3× |
+| **V** / **0** | Open the speed slider or return to 1× |
+| **A** | Pause travel while the music and the scene keep moving |
+| **G** | Toggle gallery mode, with 15 seconds per chapter |
+| **F** or double-click | Toggle full screen |
+| **Esc** | Close the current panel |
+| **P** / **E** | Show quality, resolution and frame rate, or keep the screen awake |
+| **I** | Open the audio source menu |
+| **L** / **O** / **M** | Play local files, share tab or system audio, or use the microphone |
+| **B** / **S** | Run the silent 120 BPM test or stop and release the audio source |
+| **+** / **−** | Increase or decrease the visual response to bass |
+| **D** | Open the audio lab |
+| **H** / **C** in the lab | Freeze or resume the graph, or compare two settings |
+| **Shift + R** in the lab | Reset the five audio controls |
+| **Shift + C** / **Shift + V** in the lab | Copy or import a versioned JSON profile, including travel speed |
 
-## Comment Prisme écoute
+## How Prisme listens
 
-Un AudioWorklet mesure les graves toutes les 5 ms. Pour distinguer un coup de grosse caisse d’une note tenue, le détecteur compare une enveloppe de 28 ms à une référence de 220 ms. Chaque attaque retenue déclenche une onde qui se propage dans la géométrie. Le labo affiche les six dernières secondes et le délai de cette onde à mi-course sur la matière.
+An AudioWorklet measures bass energy every 5 ms. The detector compares a 28 ms envelope with a slower 220 ms reference so it can distinguish a kick from a sustained note. Each accepted attack sends a wave through the geometry. The lab shows the last six seconds of measurements and the time it takes the wave to reach the midpoint of the current shape.
 
 <details>
-<summary><strong>Expérience · faire apparaître une dixième frappe</strong></summary>
+<summary><strong>Try an experiment · Find the tenth beat</strong></summary>
 
-1. Ouvre **D**, rétablis les valeurs par défaut avec **Maj + R**, puis démarre **B**.
-2. Entre 5,6 et 6 secondes, appuie sur **C**. Survole le graphe vers 5,1 secondes. Le second coup du doublet dépasse le seuil, mais tombe dans les 170 ms de verrouillage.
-3. Réduis l’intervalle à 60 ms. B compte alors dix impacts et A en garde neuf. Les deux calculs utilisent les mêmes mesures. Le gain règle la force de l’onde et la décroissance sa durée.
-4. Appuie sur **H** pour retrouver le direct. **Maj + R** restaure les cinq réglages et **S** coupe le test.
+1. Press **D**, reset the audio controls with **Shift + R**, then press **B**.
+2. Between 5.6 and 6 seconds, press **C** to freeze a comparison. Hover over the graph near 5.1 seconds. The second hit of a double kick clears the threshold but falls inside the 170 ms lockout.
+3. Lower the interval to 60 ms. B now detects ten hits while A keeps nine. Both use the same measurements. Try adjusting gain and decay to change the strength and duration of the ripple.
+4. Press **H** to return to the live graph, **Shift + R** to restore the defaults and **S** to stop the signal.
 
 </details>
 
-### Audio et vie privée
+### Audio and privacy
 
-Prisme analyse le son sur ton appareil. L’application n’enregistre et ne transmet ni audio ni vidéo. Le micro et le partage ne sont jamais renvoyés dans les haut-parleurs. Le partage d’onglet peut demander une piste vidéo, que Prisme désactive. Sans piste audio, la capture est libérée.
+Prisme analyzes audio on your device. It does not record or upload audio or video. Microphone and shared audio never feed back into your speakers. The browser may require video permission for tab sharing. Prisme disables the video track and releases the stream if it contains no audio.
 
-Les fichiers s’enchaînent une seule fois dans l’ordre fourni par le navigateur. Les préférences sont mémorisées localement quand le navigateur le permet. Chaque ouverture démarre en silence.
+Local tracks play once in the order supplied by your browser. Prisme stores preferences locally when available. Every new session starts in silence.
 
-### Compatibilité
+### Browser support
 
-- Active l’accélération graphique pour WebGL 2. Le mode **Auto** adapte la définition pour viser 60 images/s. Le menu **P** indique le débit réellement obtenu.
-- La capture audio et le maintien de l’écran allumé dépendent du navigateur, du système et des autorisations. Pour tester ces fonctions, privilégie la [version HTTPS](https://mathisbarre.github.io/prisme-webgl/) ou localhost.
-- [Prisme.html](https://github.com/MathisBarre/prisme-webgl/releases/latest/download/Prisme.html) contient le code, les shaders et l’analyseur audio. Tu peux l’ouvrir hors connexion. Si une fonction audio est bloquée sur disque, utilise la version HTTPS.
+- Enable hardware acceleration for WebGL 2. Automatic quality adjusts resolution to target 60 fps. Press **P** to see the actual frame rate.
+- Audio capture and screen wake lock depend on browser support, system permissions and a secure context. Use the [HTTPS version](https://mathisbarre.github.io/prisme-webgl/) or localhost for these features.
+- [Prisme.html](https://github.com/MathisBarre/prisme-webgl/releases/latest/download/Prisme.html) bundles the scripts, shaders and audio processor in a single offline file. If your browser restricts audio on local files, use the HTTPS version.
 
-## Développement
+## Development
 
-Prévoir Node.js ≥ 22.13 et pnpm 10.34.3. L’intégration continue utilise Node.js 24.
+Use Node.js 22.13 or later and pnpm 10.34.3. CI runs on Node.js 24.
 
 ```sh
 git clone https://github.com/MathisBarre/prisme-webgl.git
@@ -89,22 +95,22 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-| Commande | Résultat |
+| Command | What it does |
 | --- | --- |
-| `pnpm test` | Détection des attaques, cycle de vie des sources, navigation, raccords, profils et veille |
-| `pnpm build` | Vérification TypeScript, compilation Vite et assemblage autonome dans `dist/Prisme.html` |
-| `pnpm preview` | Prévisualisation locale de la compilation de production |
+| `pnpm test` | Tests onset detection, audio source cleanup, navigation, loop continuity, profiles and wake lock behavior |
+| `pnpm build` | Type-checks the project, builds the Vite site and assembles `dist/Prisme.html` |
+| `pnpm preview` | Serves the production build locally |
 
-### Repères dans le code
+### Code map
 
-- [Partition](src/score.ts) — ordre des scènes, palettes et familles de matières.
-- [Caméra](src/world/path.ts) et [navigation](src/travel.ts) — 120 points de passage, interpolation du regard et changements de sens.
-- [Rendu](src/world/renderer.ts) — programmes GLSL, maillages instanciés et transparence. Three.js fournit les matrices et la caméra.
-- [Audio](src/audio/) et [laboratoire](src/lab/) — analyse en temps réel, signal synthétique et comparaison de deux réglages.
-- [Commandes](src/ui/) — navigation clavier, infobulles, plein écran et veille.
+- [Score](src/score.ts) — chapter order, palettes and materials.
+- [Camera](src/world/path.ts) and [travel](src/travel.ts) — 120 keyframes, interpolated viewing angles and smooth changes of direction.
+- [Renderer](src/world/renderer.ts) — GLSL programs, instanced meshes and blending. Three.js supplies the camera and matrix math.
+- [Audio](src/audio/) and [lab](src/lab/) — real-time analysis, the synthetic test signal and A/B comparisons.
+- [Controls](src/ui/) — keyboard navigation, tooltips, full screen and wake lock.
 
-### Déploiement
+### Deployment
 
-[GitHub Actions](https://github.com/MathisBarre/prisme-webgl/actions/workflows/pages.yml) vérifie les pull requests. Chaque envoi sur `main` qui passe les tests et la compilation publie `dist/` sur GitHub Pages. Pour un fork, sélectionne **GitHub Actions** dans **Settings → Pages** et remplace les liens publics dans le README, les métadonnées HTML et `package.json`.
+[GitHub Actions](https://github.com/MathisBarre/prisme-webgl/actions/workflows/pages.yml) checks pull requests and publishes `dist/` to GitHub Pages after tests and builds pass on `main`. To deploy a fork, select **GitHub Actions** in **Settings → Pages** and update the public URLs in this README, the HTML metadata and `package.json`.
 
-Les [mentions de Three.js, Lucide et Feather](public/NOTICE.txt) sont incluses dans les versions web et autonome.
+Both web and offline builds include [third-party notices for Three.js, Lucide and Feather](public/NOTICE.txt).
