@@ -229,6 +229,20 @@ export function createControls(opts: ControlsOptions) {
     refresh()
   }
 
+  const arcs = [
+    'Le fil',
+    'La graine',
+    'Les marées',
+    'Les révolutions',
+    'Le papier',
+    'Le vent',
+    'L’anneau',
+    'Les cétacés',
+    'La forêt',
+    'La ruche',
+    'Le ciel de verre',
+    'La goutte',
+  ]
   const track = el('div', 'pr-track')
   const markerButtons = opts.markers.map(({ name, time }, index) => {
     const label = `Rejoindre « ${name} » · ${timestamp(time)}`
@@ -298,8 +312,20 @@ export function createControls(opts: ControlsOptions) {
       }),
     }
   })
-  const tap = option(AudioLines, 'Battre le tempo', 'Espace', 'Taper quatre fois sur les temps à suivre', () => opts.audio.tap())
-  const clearTempo = option(RotateCcw, 'Tempo libre', 'T', 'Effacer le tempo et revenir au suivi automatique', () => opts.audio.tap(true))
+  const tap = option(
+    AudioLines,
+    'Battre le tempo',
+    'Espace',
+    'Taper quatre fois sur les temps à suivre',
+    () => opts.audio.tap(),
+  )
+  const clearTempo = option(
+    RotateCcw,
+    'Tempo libre',
+    'T',
+    'Effacer le tempo et revenir au suivi automatique',
+    () => opts.audio.tap(true),
+  )
   const playingTrack = el('p', 'pr-playing')
   const gainLabel = el('strong')
   const gainRow = el('div', 'pr-adjust')
@@ -377,7 +403,13 @@ export function createControls(opts: ControlsOptions) {
     chapters: {
       anchor: chapter,
       title: 'Repères du voyage',
-      contents: [gallery, el('hr'), ...markerButtons.map((m) => m.item)],
+      contents: [
+        gallery,
+        option(SkipForward, 'Mondes imbriqués · 12:00', '31', 'Entrer dans les anneaux', () => jump(30)),
+        ...markerButtons.flatMap(({ item }, i) =>
+          i % 5 === 0 ? [el('h3', 'pr-arc', pad(i / 5 + 1) + ' · ' + arcs[i / 5]), item] : [item],
+        ),
+      ],
     },
     source: {
       anchor: source,
@@ -388,7 +420,11 @@ export function createControls(opts: ControlsOptions) {
         el('hr'),
         tap,
         clearTempo,
-        el('p', '', 'Tape au moins quatre fois avec la musique. Les graves proches de tes frappes guideront les effets.'),
+        el(
+          'p',
+          '',
+          'Tape au moins quatre fois avec la musique. Les graves proches de tes frappes guideront les effets.',
+        ),
         el(
           'p',
           '',
@@ -537,7 +573,13 @@ export function createControls(opts: ControlsOptions) {
       }
       if (key === 'tab') return show()
       if (key === ' ' || key === 't') {
-        if (key === ' ' && target instanceof HTMLElement && target.closest('button:focus-visible') && !tap.contains(target)) return
+        if (
+          key === ' ' &&
+          target instanceof HTMLElement &&
+          target.closest('button:focus-visible') &&
+          !tap.contains(target)
+        )
+          return
         event.preventDefault()
         if (!event.repeat) opts.audio.tap(key === 't')
         return

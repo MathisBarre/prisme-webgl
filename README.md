@@ -1,10 +1,10 @@
 <div align="center">
   <h1>Prisme · The Thread of Dreams</h1>
-  <p>A real-time WebGL 2 music visualizer. Thirty connected scenes. One twelve-minute loop.</p>
+  <p>A real-time WebGL 2 music visualizer. Sixty connected scenes. One 24-minute loop.</p>
   <p>
     <a href="https://mathisbarre.github.io/prisme-webgl/"><strong>▶ Start the journey</strong></a> &nbsp; · &nbsp;
     <a href="https://github.com/MathisBarre/prisme-webgl/releases/latest/download/Prisme.html">Download for offline use</a> &nbsp; · &nbsp;
-    <a href="docs/images/atlas.jpg">See all 30 scenes</a>
+    <a href="https://mathisbarre.github.io/prisme-webgl/#t=720">Start at the rings</a>
   </p>
   <a href="https://mathisbarre.github.io/prisme-webgl/">
     <img width="100%" src="docs/images/filaments.webp" alt="The camera drifts through a twisting loop of multicolored threads. Open Prisme.">
@@ -15,6 +15,20 @@
 A single line splits, twists into a knot and grows into a glass reef. Further along, a vinyl planet cracks open. Its grooves reappear as a striped sun above a paper city.
 
 Your music changes the way the world moves. A kick sends a ripple along a thread, bends a wing or dents a sheet of liquid metal. The camera keeps its own pace. Pause the journey and watch the same shape respond to different parts of a track.
+
+## Worlds within worlds
+
+[**Enter the second half at 12:00**](https://mathisbarre.github.io/prisme-webgl/#t=720) or press **R** then **31** while playing.
+
+Skim the rings of Saturn and follow a comet into a cave. Beneath the ice, a whale turns to meet you. Fly between its jaws and watch the ribs grow into trees. A single grain of pollen holds a city. A window in that city opens onto a clockwork sky.
+
+| [![Saturn wrapped in ribbons of colored light](docs/images/730.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=730) | [![A blue whale with glowing ribs and a trail of stars](docs/images/876.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=876) | [![A canopy of luminous flowers against a violet sky](docs/images/1030.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=1030) |
+| :---: | :---: | :---: |
+| **12:10** · Saturn’s Silks | **14:36** · Song of the Giants | **17:10** · The Canopy |
+| [![Brass gears turning among the stars](docs/images/1156.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=1156) | [![A mechanical ray above floating islands](docs/images/1204.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=1204) | [![A galaxy opening into a luminous iris](docs/images/1392.jpg)](https://mathisbarre.github.io/prisme-webgl/#t=1392) |
+| **19:16** · The Clockwork Theatre | **20:04** · Sky Rays | **23:12** · Eye of the Night |
+
+[Watch the 90-second preview at 8× speed](https://github.com/MathisBarre/prisme-webgl/releases/download/v2.0.0/Prisme-Worlds.mp4) · [Chapters 01–30](docs/images/atlas.jpg) · [Chapters 31–60](docs/images/worlds.jpg)
 
 ## First listen
 
@@ -41,7 +55,7 @@ To share a moment, append its position in whole seconds to the URL. [`#t=416`](h
 | Key | Action |
 | --- | --- |
 | **←** / **→** | Glide to the previous or next chapter |
-| **R** then **01**–**30** | Jump to a chapter. Keys **1**–**9** also work directly. |
+| **R** then **01**–**60** | Jump to a chapter. Keys **1**–**9** also work directly. |
 | **↑** / **↓** | Change travel speed between 0.25× and 3× |
 | **V** / **0** | Open the speed slider or return to 1× |
 | **A** | Pause travel while the music and the scene keep moving |
@@ -111,7 +125,8 @@ pnpm dev
 ### Code map
 
 - [Score](src/score.ts) — chapter order, palettes and materials.
-- [Camera](src/world/path.ts) and [travel](src/travel.ts) — 120 keyframes, interpolated viewing angles and smooth changes of direction.
+- [Camera](src/world/path.ts) and [travel](src/travel.ts) — 240 keyframes, interpolated viewing angles and smooth changes of direction.
+- [Nested worlds](src/world/acts.ts) — six local coordinate systems sharing one camera and depth buffer.
 - [Renderer](src/world/renderer.ts) — GLSL programs, instanced meshes and blending. Three.js supplies the camera and matrix math.
 - [Audio](src/audio/) and [lab](src/lab/) — real-time analysis, the synthetic test signal and A/B comparisons.
 - [Controls](src/ui/) — keyboard navigation, tooltips, full screen and wake lock.

@@ -89,6 +89,33 @@ void main(){
    vec3 tint=mix(c+mist+orb*(.23*halo+.08*rim),orb+.13*rim,slit*(1.-smoothstep(.991,1.,radius)));
    c=mix(c,tint,dusk);
  }
+ // At the comet's waterline the ribbon of stars becomes a wavering ceiling.
+ float sea=smoothstep(824.,833.,clock.x)*(1.-smoothstep(936.,958.,clock.x));
+ if(sea>0.){
+   vec3 sun=normalize(vec3(.26,.65,-.53));
+   float rise=sat(.49+.62*rd.y);
+   vec2 floorUV=rd.xz/(1.18+rd.y)+.001*eye.xz;
+   vec2 lens=rd.xz/(1.28-rd.y)+.001*eye.xz;
+   float wobble=noise(lens*6.+.15*T);
+   vec2 wave=lens*vec2(16.,32.)+.7*wobble;
+   float caustic=pow(1.-abs(noise(wave+.13*T)-noise(wave*1.35-.26*T)),10.);
+   float fan=atan(rd.x-.32*rd.y,-rd.z-.18*rd.y);
+   vec2 ray=vec2(11.*fan,.08*T);
+   float shafts=pow(noise(ray)+.28*noise(ray*3.75),3.);
+   float bloom=pow(sat(dot(rd,sun)),5.);
+   vec3 seaColor=mix(vec3(.009,.004,.079),vec3(.014,.22,.33),rise*rise);
+   seaColor+=vec3(.03,.24,.31)*shafts*(.14+.68*rise);
+   seaColor+=vec3(.04,.44,.49)*bloom*(.5+shafts);
+   seaColor+=vec3(.14,.66,.68)*caustic*smoothstep(.15,.83,rd.y)*(.24+.54*bloom);
+   seaColor+=vec3(.18,.038,.34)*pow(noise(6.*floorUV+T*.034),2.)*(1.-rise);
+   c=mix(c,seaColor,sea*.95);
+ }
+ float day=smoothstep(1080.,1118.,clock.x)*(1.-smoothstep(1242.,1280.,clock.x));
+ if(day>0.){
+   float stripe=exp(-abs(rd.y+.12*v)*6.);
+   float gold=pow(sat(dot(rd,normalize(vec3(-.44,.27,-1)))),6.);
+   c+=day*(stripe*vec3(.29,.048,.095)+gold*vec3(.29,.08,.05)+vec3(.055,.016,.105)*v);
+ }
  c+=vec3((hash(gl_FragCoord.xy)-.5)*.012);
  outColor=vec4(finishColor(c),1.);
 }`

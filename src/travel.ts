@@ -5,7 +5,7 @@ export const wrap = (t: number, period = duration) => ((t % period) + period) % 
 
 // Gallery links store whole seconds in the URL fragment. Never restore an audio source.
 export function startTime(hash: string) {
-  const match = /^#t=(\d{1,3})$/.exec(hash)
+  const match = /^#t=(\d{1,4})$/.exec(hash)
   const seconds = match ? Number(match[1]) : 0
   return seconds < duration ? seconds : 0
 }

@@ -1,5 +1,6 @@
+import { acts } from './world/acts.ts'
 // Neighbours share physical space and a palette. Distances are independent of time.
-type Material = 'silk' | 'dust' | 'foil' | 'garden' | 'cells' | 'loom'
+type Material = 'silk' | 'dust' | 'foil' | 'garden' | 'cells' | 'loom' | 'inside'
 function chapter(name: string, material: Material, mode: number, ink: string, cold: string, warm: string) {
   const palette = [ink, cold, warm].flatMap((hex) =>
     [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255),
@@ -38,4 +39,13 @@ export const score = [
   c('Le ciel se déplie', 'silk', 7, '010f25', '1dff81', 'ab36ff'),
   c('L’alphabet du vent', 'silk', 8, '1b0524', 'ff5032', 'ffcd14'),
   c('La mémoire de la graine', 'silk', 9, '0a052a', '2c9aff', 'ff468b'),
+  ...acts.flatMap((act, i) =>
+    act.chapters.map(([name, ink, cold, warm]) => c(name, 'inside', i, ink, cold, warm)),
+  ),
 ].map((s, i) => ({ ...s, time: i * 24, distance: [360, 398, 456, 526][i - 6] ?? i * 60 }))
+
+// Camera and renderer must translate a world by exactly the same distance.
+export const nestedWorlds = acts.map((act, i) => {
+  const first = score.find((s) => s.material === 'inside' && s.mode === i)!
+  return { act, start: first.time, offset: first.distance }
+})

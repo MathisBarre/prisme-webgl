@@ -1,3 +1,4 @@
+import { nestedWorlds } from '../score.ts'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { wrap, duration } from '../travel.ts'
 
@@ -67,7 +68,7 @@ const keys = moves.flatMap((m, i) => {
     return garden
       .slice((i - 6) * 4, (i - 5) * 4)
       .map((row) => row.map((v, k) => (k === 2 || k === 5 ? v + 360 : v)))
-  const next = moves[(i + 1) % moves.length]
+  const next = moves[i + 1] ?? [0, 0]
   return rhythms[m[11]].map((d, j) => {
     const x = m[j * 2],
       y = m[j * 2 + 1],
@@ -79,6 +80,12 @@ const keys = moves.flatMap((m, i) => {
     return [x, y, z, gazeX, gazeY + m[9], z + ahead, m[10] + [0, -2, 4, 10][j], bank]
   })
 })
+for (const { act, offset } of nestedWorlds) {
+  for (const [x, y, z, tx, ty, tz, fov, roll] of act.shots) {
+    keys.push([x, y, z + offset, tx, ty, tz + offset, fov, roll])
+  }
+}
+
 export function track(t: number, axis: number) {
   function k(i: number) {
     return (
@@ -94,7 +101,7 @@ export function track(t: number, axis: number) {
   return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)))
 }
 export class Path {
-  eye = new PerspectiveCamera(60, 1, 0.075, 115)
+  eye = new PerspectiveCamera(60, 1, 0.075, 220)
   private aim = new Vector3()
   pose(time: number, life: number, aspect: number) {
     const eye = this.eye

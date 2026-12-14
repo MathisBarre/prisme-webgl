@@ -1,8 +1,10 @@
+import { nestedWorlds } from '../score.ts'
+import { actLength, createAct, overlap } from './inside.ts'
 import { Matrix4 } from 'three'
 import { Path, span } from './path.ts'
 import { garden } from './garden.ts'
 import { skyVertex, skyFragment, bodyVertex, bodyFragment, moteVertex, moteFragment } from './shaders.ts'
-import { markers, wrap } from '../travel.ts'
+import { duration, markers, wrap } from '../travel.ts'
 import type { Reaction, Sample } from '../contracts.ts'
 
 import { createSilk } from './silk.ts'
@@ -21,6 +23,7 @@ export type Features = Pick<Sample, 'impulse' | 'age' | 'mid' | 'high'>
 // is a fraction of the parent mesh length. Elsewhere it is in world units.
 type Wave = [string, number, number, number]
 const motions: Record<string, Wave> = {
+  inside: ['Impulsion', 0.28, 10, 100],
   silk: ['Vibration du fil', 0.34, 11, 0.62],
   cells: ['Relief de la membrane', 0.26, 11, 0.25],
   loom: ['Soulèvement de la trame', 0.3, 10, 0.4],
@@ -41,7 +44,7 @@ export function reactionAt(t: number, s: Features): Reaction {
   return {
     scene: name,
     parameter: label + ' à mi-course',
-    unit: material === 'garden' ? '%' : 'u',
+    unit: material === 'garden' || material === 'inside' ? '%' : 'u',
     delay: Math.round(delay * 1000),
     value: impulse * scale,
   }
@@ -131,6 +134,12 @@ export function createWorld(gl: GL) {
     dust: createDust(gl, program),
     foil: createFoil(gl, program),
   }
+  const worlds = nestedWorlds.map(({ act, start, offset }) => ({
+    draw: createAct(gl, program, act),
+    start,
+    offset,
+  }))
+  const localVP = new Matrix4()
   const renderOrder = [5, 2, 1, 0, 4, 3]
   return function render(t: number, life: number, s: Features) {
     t = wrap(t)
@@ -145,12 +154,12 @@ export function createWorld(gl: GL) {
     const u = at % 1,
       f = u * u * (3 - 2 * u)
     for (let i = 0; i < 9; i++) palette[i] = a[i] * (1 - f) + b[i] * f
-    function use({ p, loc }: Material) {
+    function use({ p, loc }: Material, offset = 0, seconds = t) {
       gl.useProgram(p)
-      gl.uniformMatrix4fv(loc.vp, false, vp.elements)
+      gl.uniformMatrix4fv(loc.vp, false, offset ? localVP.elements : vp.elements)
       if (loc.inverseVP != null) gl.uniformMatrix4fv(loc.inverseVP, false, inverse.elements)
-      gl.uniform3f(loc.eye, eye.position.x, eye.position.y, eye.position.z)
-      gl.uniform4f(loc.clock, t, life, s.age, s.impulse)
+      gl.uniform3f(loc.eye, eye.position.x, eye.position.y, eye.position.z + offset)
+      gl.uniform4f(loc.clock, seconds, life, s.age, s.impulse)
       gl.uniform4f(loc.sound, s.mid, s.high, 0, 0)
       gl.uniform3f(loc.deep, palette[0], palette[1], palette[2])
       gl.uniform3f(loc.light, palette[3], palette[4], palette[5])
@@ -175,14 +184,34 @@ export function createWorld(gl: GL) {
     function regionPass(emissive: boolean) {
       for (let j = head + 2; j >= head - 2; j--) {
         const { material, mode, distance: z } = markers[wrap(j, markers.length)]
-        if (material === 'garden' || emissive !== (material === 'silk' || material === 'dust')) continue
+        if (
+          material === 'inside' ||
+          material === 'garden' ||
+          emissive !== (material === 'silk' || material === 'dust')
+        )
+          continue
         const origin = z + span * Math.floor(j / markers.length)
         if (distance < origin - 92 || distance > origin + 98) continue
         regions[material](use, mode, origin)
         if (material === 'dust' && mode === 2) regions.silk(use, 10, origin)
       }
     }
+    // Look through each opening into the adjacent act. The two sets of
+    // meshes share depth, with no full-screen dissolve or camera teleport.
+    function innerPass(transparent: boolean) {
+      for (let i = worlds.length - 1; i >= 0; i--) {
+        const world = worlds[i]
+        // The last world is still visible behind the camera after a lap.
+        const lap = Math.floor((t - world.start + overlap) / duration)
+        const local = t - world.start - lap * duration
+        if (local >= actLength + overlap) continue
+        const offset = world.offset + lap * span
+        localVP.makeTranslation(0, 0, -offset).premultiply(vp)
+        world.draw((m) => use(m, offset, local), local, transparent)
+      }
+    }
     regionPass(false)
+    innerPass(false)
     if (distance > 258 && distance < 640) {
       for (const k of renderOrder) {
         const mesh = meshes[k]
@@ -191,6 +220,7 @@ export function createWorld(gl: GL) {
       }
     }
     gl.depthMask(false)
+    innerPass(true)
     // Screen blending gives bright tangles a soft shoulder in each channel.
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR ?? 0x0301)
     regionPass(true)

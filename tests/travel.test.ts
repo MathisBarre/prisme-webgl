@@ -1,3 +1,4 @@
+import { acts } from '../src/world/acts.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Travel, duration, markers, startTime, wrap } from '../src/travel.ts'
@@ -9,18 +10,18 @@ const near = (x: number, y: number, precision = 1e-6) =>
   assert.ok(Math.abs(x - y) < precision, `${x} vs ${y}`)
 
 test('gallery links accept timestamps inside the journey and ignore unrelated or invalid fragments', () => {
-  for (const second of [0, 52, 150, 272, 368, 488, 638, duration - 1]) {
+  for (const second of [0, 52, 150, 272, 368, 488, 638, 720, 1000, 1320, duration - 1]) {
     assert.equal(startTime('#t=' + second), second)
   }
-  for (const hash of ['', '#123', '#t=-1', '#t=720', '#t=12.3', '#t=1e2', '#t=12&mic=true']) {
+  for (const hash of ['', '#123', '#t=-1', '#t=1440', '#t=12.3', '#t=1e2', '#t=12&mic=true']) {
     assert.equal(startTime(hash), 0)
   }
 })
 
-test('all thirty chapters stay on time across several laps at both speed limits', () => {
-  assert.equal(duration, 720)
-  assert.equal(markers.length, 30)
-  assert.equal(new Set(markers.map((marker) => marker.name)).size, 30)
+test('all sixty chapters stay on time across several laps at both speed limits', () => {
+  assert.equal(duration, 1440)
+  assert.equal(markers.length, 60)
+  assert.equal(new Set(markers.map((marker) => marker.name)).size, 60)
   for (const speed of [0.25, 3]) {
     const travel = new Travel()
     travel.speed = speed
@@ -56,8 +57,17 @@ test('position, aim, FOV and roll are C1 across all joins in both directions', (
       near((current - track(t - epsilon, k)) / epsilon, (track(t + epsilon, k) - current) / epsilon, 0.001)
     }
   for (let t = 0; t < duration; t += 0.05) {
-    assert.ok(track(t, 5) > track(t, 2) + 8)
-    assert.ok(track(t + 0.05, 2) > track(t, 2))
+    const dx = track(t, 3) - track(t, 0)
+    const dy = track(t, 4) - track(t, 1)
+    const dz = track(t, 5) - track(t, 2)
+    // The camera can now orbit and turn back. Keep the look direction clear
+    // of the vertical axis even with the added horizontal sway.
+    assert.ok(Math.hypot(dx, dy, dz) > 1 && Math.hypot(dx, dz) > 0.4, String(t))
+    assert.ok(track(t, 6) > 20 && track(t, 6) < 110)
+    if (t < 714) {
+      assert.ok(dz > 8)
+      assert.ok(track(t + 0.05, 2) > track(t, 2))
+    }
   }
 })
 
@@ -143,5 +153,37 @@ test('JSON v1 round trip, bounds, version, non-numeric inputs and missing values
   ]) {
     if (!Object.keys(invalid).length) assert.throws(() => parseProfile('!'))
     else assert.throws(() => parseProfile(JSON.stringify({ ...profile, ...invalid })))
+  }
+})
+
+test('the six nested worlds cover the second half and fit the WebGL index buffer', () => {
+  assert.equal(acts.length, 6)
+  for (const [i, act] of acts.entries()) {
+    assert.equal(act.shots.length, 20)
+    assert.equal(act.chapters.length, 5)
+    assert.ok(act.shots.every((shot) => shot.length === 8 && shot.every(Number.isFinite)))
+    for (const [j, [title]] of act.chapters.entries()) {
+      const entry = markers[30 + i * 5 + j]
+      assert.equal(entry.name, title)
+      assert.equal(entry.time, 720 + i * 120 + j * 24)
+      assert.ok(entry.palette.every(Number.isFinite))
+    }
+    for (const { u, v, count } of act.layers) {
+      assert.ok([u, v, count].every((n) => Number.isInteger(n) && n > 0))
+      assert.ok((u + 1) * (v + 1) <= 65535)
+    }
+  }
+})
+
+test('the banking camera stays smooth throughout the whale orbit and the tree climb', () => {
+  const path = new Path()
+  for (const aspect of [9 / 16, 16 / 9]) {
+    const orientation = path.pose(720, 720, aspect).quaternion.clone()
+    for (let frame = 1; frame <= 720 * 20; frame++) {
+      const t = 720 + frame / 20
+      const { quaternion } = path.pose(t, t, aspect)
+      assert.ok(orientation.angleTo(quaternion) < Math.PI / 120, 'unexpected turn at ' + t)
+      orientation.copy(quaternion)
+    }
   }
 })
